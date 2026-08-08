@@ -21,7 +21,7 @@ The web version supports browsing and local workflows. Camera scanning and secur
 
 ## Run Locally
 
-Requirements: Node.js 20 or newer and npm.
+Requirements: Node.js 22.6 or newer and npm.
 
 ```bash
 git clone https://github.com/dylanbaez059-create/CreamiAI.git
