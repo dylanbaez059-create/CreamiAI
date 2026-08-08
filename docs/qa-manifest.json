@@ -1,0 +1,100 @@
+{
+  "product": "CreamiAI",
+  "purpose": "Trace the original premium Ninja Creami app brief to concrete app surfaces, validation commands, and remaining release blockers.",
+  "verificationCommands": [
+    "npm run typecheck",
+    "npm test",
+    "npm run validate",
+    "npm run audit:security",
+    "npm run audit:features",
+    "npm run audit:interactions",
+    "npm run audit:preview-actions",
+    "npm run audit:mobile-build",
+    "npm run audit:store-assets",
+    "npm run audit:hosting",
+    "npm run audit:recipes",
+    "npm run audit:qa",
+    "npm run audit:release-blockers"
+    ,"npm run doctor:production",
+    "npm run audit:startup"
+  ],
+  "featureAreas": [
+    {
+      "area": "Premium onboarding and authentication",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/onboarding/OnboardingScreen.tsx", "src/auth/AuthSessionProvider.tsx", "src/features/profile/AuthStatusCard.tsx", "src/services/auth/authClient.ts", "supabase/migrations/202607160001_initial_schema.sql"],
+      "proof": ["Goal selection", "macro preset setup", "Apple/Google/email auth entry points", "local-versus-cloud session state", "cloud profile reads", "account sync trust card"],
+      "releaseBlockers": ["Configure Supabase auth providers", "verify redirects on iOS and Android", "test session restore and sign-out on devices"]
+    },
+    {
+      "area": "Home and recipe discovery",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/home/HomeScreen.tsx", "src/features/discover/DiscoverScreen.tsx", "src/services/search/recipeSearch.ts", "src/services/storage/offlineRecipes.ts", "src/services/storage/importedRecipes.ts"],
+      "proof": ["Today's recommendation", "continue latest recipe", "recently viewed recipes", "collections", "ranked natural-language search", "imported link recipes", "trust badges"],
+      "releaseBlockers": ["Replace seed recipes with licensed/official/user content pipeline"]
+    },
+    {
+      "area": "Recipe database and detail",
+      "status": "implemented-preview",
+      "surfaces": ["src/data/recipes.ts", "src/features/recipes/RecipeDetailScreen.tsx", "src/features/recipes/CookingMode.tsx", "src/services/recipes/creamiValidation.ts", "src/services/storage/offlineRecipes.ts", "src/services/storage/importedRecipes.ts", "scripts/audit-creami-recipes.mjs"],
+      "proof": ["Nutrition", "ingredients", "steps", "spin plans", "tips", "warnings", "ratings", "comments", "favorite button", "share action", "source notes", "cooking mode", "offline save toggle", "local recipe history", "Ninja Creami instruction audit"],
+      "releaseBlockers": ["Verify nutrition labels for production recipes"]
+    },
+    {
+      "area": "AI generation",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/ai/RecipeGeneratorScreen.tsx", "src/services/ai/aiClient.ts", "src/services/ai/prompts.ts", "src/services/recipes/creamiValidation.ts", "src/services/storage/aiHistory.ts", "src/services/storage/fridgeInventory.ts", "src/services/cloud/aiHistorySync.ts", "supabase/functions/ai-recipe/index.ts"],
+      "proof": ["OpenAI proxy support", "development Ollama fallback", "development offline fallback", "production proxy guard", "source disclosure", "Smart Fridge inventory input", "missing ingredient shopping list", "Ninja Creami freeze/spin prompt guard", "local AI history", "cloud sync queue"],
+      "releaseBlockers": ["Deploy Edge Function", "configure fresh server-side OpenAI key", "schema-test model output"]
+    },
+    {
+      "area": "Smart Fridge scanner",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/fridge/SmartFridgeScreen.tsx", "src/services/scanner/scanClient.ts", "src/services/scanner/nutritionSafety.ts", "src/services/notifications/reminders.ts", "src/services/storage/fridgeInventory.ts", "supabase/functions/smart-scanner/index.ts"],
+      "proof": ["Camera permission flow", "camera frame capture", "scan modes", "Smart Scanner proxy boundary", "Smart Scanner Edge Function", "image size limits", "normalized scanner output", "development local preview fallback", "production scanner proxy guard", "confidence", "allergens", "expiration", "nutrition warnings", "reviewed scan save to inventory", "expiration reminders", "feeds AI recipe generation"],
+      "releaseBlockers": ["Configure real OCR/barcode Smart Scanner proxy", "test low-light and partial-label cases on device"]
+    },
+    {
+      "area": "Grocery and inventory",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/grocery/GroceryScreen.tsx", "src/services/cloud/inventorySync.ts", "src/services/storage/fridgeInventory.ts", "src/services/storage/syncQueue.ts"],
+      "proof": ["Aisle sorting", "check-off state", "expiration-aware cues", "owned fridge item filtering", "offline queue", "local expiration reminders"],
+      "releaseBlockers": ["Connect cloud inventory jobs"]
+    },
+    {
+      "area": "Social, creators, and moderation",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/community/CommunityScreen.tsx", "src/features/ai/RecipeSubmissionCard.tsx", "src/services/recipes/submissionValidation.ts", "supabase/migrations/202607160001_initial_schema.sql", "supabase/functions/moderation-admin/index.ts"],
+      "proof": ["Approved community recipe feed", "honest empty state", "submission validation", "pending_review moderation", "recipe report action", "content_reports RLS table", "staff-only report review endpoint"],
+      "releaseBlockers": ["Deploy moderation-admin and test a staffed moderation shift with real reports"]
+    },
+    {
+      "area": "Premium monetization",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/premium/PaywallCard.tsx", "src/features/premium/PremiumGuard.tsx", "src/domain/subscription.ts", "src/services/subscriptions/revenueCat.ts", "src/services/subscriptions/premiumEntitlement.ts", "supabase/functions/revenuecat-webhook/index.ts", "supabase/migrations/202607160001_initial_schema.sql"],
+      "proof": ["Premium gates", "$8/month paywall", "monthly purchase action", "yearly purchase action", "restore action", "checkout motion", "haptic feedback", "no card storage copy", "cached entitlement state", "paid feature unlock after purchase", "cold launch RevenueCat refresh", "live RevenueCat customer-info listener", "RevenueCat webhook verification", "server subscription event log", "cloud profile Premium state", "RevenueCat readiness"],
+      "releaseBlockers": ["Configure RevenueCat products, webhook authorization, HMAC signing, and test sandbox purchases"]
+    },
+    {
+      "area": "Profile, planner, coach, and texture lab",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/profile/ProfileScreen.tsx", "src/features/planner/PlannerScreen.tsx", "src/features/recipes/SpinLogCard.tsx", "src/services/recipes/recipeScaling.ts", "src/services/recipes/textureRescue.ts", "src/services/storage/plannerStorage.ts", "src/services/storage/spinLog.ts", "src/services/storage/offlineRecipes.ts", "src/services/storage/importedRecipes.ts"],
+      "proof": ["Macro confidence", "coach insights", "editable seven-day pint plan", "persistent plan choices", "plan-to-grocery merge", "machine-aware ingredient scaling", "texture rescue", "spin history", "favorite recipes", "saved offline recipes", "imported recipes", "recipe history", "AI history"],
+      "releaseBlockers": ["Complete planner and texture lab device QA on Android and Windows"]
+    },
+    {
+      "area": "Privacy, analytics, service readiness, and settings",
+      "status": "implemented-preview",
+      "surfaces": ["src/features/settings/SettingsScreen.tsx", "src/features/settings/PrivacyControlsPanel.tsx", "src/features/settings/ServiceStatusPanel.tsx", "src/features/profile/AuthStatusCard.tsx", "src/services/analytics/analyticsClient.ts", "src/services/privacy/privacyControls.ts", "supabase/functions/delete-account/index.ts"],
+      "proof": ["Privacy export", "authenticated account deletion function", "local private data clearing", "service readiness", "account state disclosure", "settings provider", "privacy-safe analytics"],
+      "releaseBlockers": ["Configure production analytics backend and test account deletion with real Supabase accounts"]
+    },
+    {
+      "area": "Store launch and hosted preview",
+      "status": "implemented-preview",
+      "surfaces": ["app.json", "eas.json", "vercel.json", "store/app-store-metadata.md", "store/google-play-metadata.md", "store/google-play-data-safety.md", "store/reviewer-test-plan.md", "store/subscription-products.md", "store/screenshot-plan.md", "docs/official-launch-plan.md", "docs/phone-testing-guide.md", "docs/production-setup-template.json", "docs/production-readiness-matrix.md", "docs/release-checklist.md", "scripts/audit-hosting.mjs", "scripts/audit-interactions.mjs", "scripts/audit-preview-actions.mjs", "scripts/audit-mobile-build.mjs", "scripts/audit-store-assets.mjs", "scripts/audit-release-blockers.mjs", "scripts/apply-production-public-config.mjs", "scripts/doctor-production.mjs"],
+      "proof": ["iOS build number", "Android version code", "EAS production build profile", "EAS submit profile", "phone testing guide", "production setup template", "production public config apply script", "production readiness matrix", "App Store metadata", "Google Play metadata", "Google Play data safety draft", "canonical subscription product IDs", "reviewer test plan", "store screenshot plan", "store asset audit", "root web preview route", "hosted preview audit", "visible interaction audit", "preview action coverage audit", "mobile build readiness audit", "release blocker audit", "production doctor"],
+      "releaseBlockers": ["Connect Apple Developer and Google Play Console accounts", "configure production service credentials", "approve external hosting upload", "capture real store screenshots"]
+    }
+  ]
+}

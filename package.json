@@ -1,0 +1,141 @@
+{
+  "name": "creami-ai",
+  "version": "1.0.0",
+  "description": "AI-powered Ninja Creami recipe, nutrition, fridge, and texture workbench",
+  "author": "CreamiAI",
+  "private": true,
+  "main": "expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "start:phone": "expo start --lan",
+    "start:tunnel": "expo start --tunnel",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "build:android:dev-apk": "eas build --profile development --platform android",
+    "build:android:preview": "eas build --profile preview --platform android",
+    "build:android:production": "eas build --profile production --platform android",
+    "build:ios:preview": "eas build --profile preview --platform ios",
+    "export:web:desktop": "node scripts/export-release-web.mjs",
+    "export:web:production": "node scripts/export-release-web.mjs dist",
+    "pack:windows": "npm run export:web:desktop && electron-builder --win --dir",
+    "build:windows": "npm run export:web:desktop && electron-builder --win nsis",
+    "web": "expo start --web",
+    "dev:ai-proxy": "node scripts/dev-ai-proxy.mjs",
+    "config:local-preview": "node scripts/configure-local-preview.mjs",
+    "lint": "eslint . --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && npm run audit:ai && npm run audit:premium && npm run audit:catalog && npm run audit:product-depth && npm run audit:search",
+    "validate": "node scripts/validate-config.mjs",
+    "validate:production": "node scripts/validate-config.mjs --production",
+    "doctor:production": "node scripts/doctor-production.mjs",
+    "config:production:dry-run": "node scripts/apply-production-public-config.mjs --dry-run",
+    "config:production:apply": "node scripts/apply-production-public-config.mjs",
+    "audit:security": "node scripts/audit-security.mjs",
+    "audit:features": "node scripts/audit-feature-coverage.mjs",
+    "audit:hosting": "node scripts/audit-hosting.mjs",
+    "audit:interactions": "node scripts/audit-interactions.mjs",
+    "audit:mobile-build": "node scripts/audit-mobile-build.mjs",
+    "audit:preview-actions": "node scripts/audit-preview-actions.mjs",
+    "audit:qa": "node scripts/validate-qa-manifest.mjs",
+    "audit:recipes": "node scripts/audit-creami-recipes.mjs",
+    "audit:release-blockers": "node scripts/audit-release-blockers.mjs",
+    "audit:store-assets": "node scripts/audit-store-assets.mjs",
+    "audit:startup": "node scripts/audit-startup.mjs",
+    "audit:ai": "node --experimental-strip-types scripts/audit-ai-constraints.mjs",
+    "audit:premium": "node scripts/audit-premium-security.mjs",
+    "audit:catalog": "node scripts/audit-recipe-sources.mjs",
+    "audit:product-depth": "node --experimental-strip-types scripts/audit-product-depth.mjs",
+    "audit:desktop": "node scripts/audit-desktop-security.mjs",
+    "audit:search": "node --experimental-strip-types scripts/audit-search.mjs"
+  },
+  "dependencies": {
+    "@expo-google-fonts/inter": "^0.2.3",
+    "@expo/metro-runtime": "~6.1.2",
+    "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/slider": "5.0.1",
+    "@react-navigation/bottom-tabs": "^6.6.1",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/native-stack": "^6.11.0",
+    "@supabase/supabase-js": "^2.45.4",
+    "babel-preset-expo": "~54.0.10",
+    "expo": "~54.0.36",
+    "expo-blur": "~15.0.8",
+    "expo-camera": "~17.0.10",
+    "expo-constants": "~18.0.13",
+    "expo-dev-client": "~6.0.21",
+    "expo-font": "~14.0.12",
+    "expo-haptics": "~15.0.8",
+    "expo-image": "~3.0.11",
+    "expo-linear-gradient": "~15.0.8",
+    "expo-notifications": "~0.32.17",
+    "expo-splash-screen": "~31.0.13",
+    "expo-status-bar": "~3.0.9",
+    "expo-updates": "~29.0.19",
+    "lucide-react-native": "^0.545.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "~2.28.0",
+    "react-native-purchases": "^8.2.1",
+    "react-native-reanimated": "~4.1.1",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-svg": "15.12.1",
+    "react-native-web": "^0.21.0",
+    "react-native-worklets": "0.5.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@expo/ngrok": "^4.1.0",
+    "@types/react": "~19.1.10",
+    "@typescript-eslint/eslint-plugin": "^8.4.0",
+    "@typescript-eslint/parser": "^8.4.0",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9.9.1",
+    "eslint-config-expo": "~10.0.0",
+    "typescript": "~5.9.2"
+  },
+  "build": {
+    "appId": "app.creamiai.windows",
+    "productName": "CreamiAI",
+    "asar": true,
+    "beforeBuild": "scripts/electron-before-build.cjs",
+    "directories": {
+      "app": "desktop/app",
+      "output": "release/windows",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "CreamiAI-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CreamiAI",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CreamiAI UI Preview</title>
+  <style>
+    :root {
+      --canvas: #f8faf6;
+      --ink: #17201b;
+      --muted: #758077;
+      --line: rgba(23,32,27,.12);
+      --primary: #2e7d67;
+      --soft: #d9f0e7;
+      --mint: #aee8d0;
+      --peach: #ffd2bd;
+      --berry: #cf5c78;
+      --gold: #c4943d;
+      --elevated: rgba(255,255,255,.84);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(174,232,208,.6), transparent 30%),
+        linear-gradient(180deg, #eef9f2 0%, var(--canvas) 35%, #f7faf6 100%);
+    }
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 18px 42px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3, p { margin: 0; letter-spacing: 0; }
+    h1 { font-size: clamp(38px, 6vw, 70px); line-height: .95; }
+    h2 { font-size: 31px; line-height: 1.08; }
+    h3 { font-size: 20px; line-height: 1.18; }
+    p { color: var(--muted); line-height: 1.42; font-size: 14px; }
+    .subtitle { max-width: 680px; margin-top: 12px; font-size: 17px; }
+    .shell {
+      display: grid;
+      grid-template-columns: 240px minmax(330px, 420px) minmax(280px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .tabs {
+      position: sticky;
+      top: 20px;
+      display: grid;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: rgba(255,255,255,.7);
+      padding: 10px;
+      box-shadow: 0 18px 55px rgba(23,32,27,.1);
+    }
+    .tab-button {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 14px;
+      text-align: left;
+    }
+    .tab-button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .phone {
+      width: min(100%, 400px);
+      min-height: 780px;
+      border: 1px solid rgba(23,32,27,.16);
+      border-radius: 42px;
+      background: linear-gradient(180deg, #e8f8ef 0%, #f8faf6 24%, #f8faf6 100%);
+      box-shadow: 0 30px 70px rgba(23,32,27,.16);
+      overflow: hidden;
+      position: sticky;
+      top: 20px;
+    }
+    .phone.dark {
+      color: #f6fbf7;
+      background: linear-gradient(180deg, #173229 0%, #101512 32%, #101512 100%);
+    }
+    .screen {
+      min-height: 780px;
+      padding: 22px 20px 98px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 23px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+    }
+    .dark .icon, .dark .card, .dark .recipe, .dark .search, .dark .metric, .dark .tabbar {
+      background: #19221d;
+      border-color: rgba(246,251,247,.12);
+    }
+    .hero {
+      min-height: 250px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--primary), var(--mint), var(--peach));
+      color: #173229;
+      padding: 20px;
+    }
+    .hero img {
+      position: absolute;
+      right: -34px;
+      bottom: -22px;
+      width: 180px;
+      height: 230px;
+      object-fit: cover;
+      border-top-left-radius: 74px;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 220px; display: grid; gap: 10px; }
+    .pill, .badge, .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      padding: 8px 11px;
+      text-transform: uppercase;
+    }
+    .pill { align-self: start; color: #173229; border: 0; }
+    .metrics, .badges, .chips, .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .metric {
+      flex: 1;
+      min-width: 92px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--elevated);
+      padding: 11px;
+    }
+    .metric span { display: block; color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .metric b { display: block; font-size: 18px; }
+    .card, .recipe, .search {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--elevated);
+      padding: 16px;
+    }
+    .card { display: grid; gap: 10px; }
+    .search {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 750;
+    }
+    .recipe {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 13px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .recipe img {
+      width: 108px;
+      height: 122px;
+      object-fit: cover;
+    }
+    .recipe-copy { padding: 12px 12px 12px 0; display: grid; gap: 5px; }
+    .mini-row { display: flex; gap: 9px; flex-wrap: wrap; color: var(--muted); font-size: 12px; font-weight: 750; }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mode {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 11px;
+    }
+    .mode.active { background: var(--primary); color: #fff; }
+    .camera {
+      height: 265px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(transparent 49%, rgba(174,232,208,.95) 49%, rgba(174,232,208,.95) 50%, transparent 50%),
+        radial-gradient(circle at 50% 42%, rgba(46,125,103,.18), transparent 32%),
+        #fff;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .primary-btn {
+      border: 0;
+      border-radius: 18px;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      font-size: 12px;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .primary-btn, .action-pill, .action-icon, .tab, .mode {
+      cursor: pointer;
+      user-select: none;
+    }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+    }
+    .progress {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(46,125,103,.14);
+    }
+    .progress span { display: block; height: 100%; width: 70%; border-radius: inherit; background: var(--primary); }
+    .tabbar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      height: 70px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255,255,255,.86);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      backdrop-filter: blur(22px);
+    }
+    .tab {
+      width: 52px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 23px;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 10px;
+    }
+    .tab.active { background: rgba(174,232,208,.42); color: var(--ink); }
+    .dark .tab.active { background: rgba(131,215,180,.24); color: #f6fbf7; }
+    .notes {
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: rgba(255,255,255,.72);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .notes ul { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.5; }
+    .toast {
+      min-height: 44px;
+      border-radius: 16px;
+      background: rgba(46,125,103,.1);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 850;
+      padding: 12px 14px;
+    }
+    @media (max-width: 980px) {
+      header, .shell { grid-template-columns: 1fr; }
+      .tabs, .phone { position: static; }
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>CreamiAI</h1>
+        <p class="subtitle">Tabbed UI preview. Click a feature tab to inspect one screen at a time.</p>
+      </div>
+      <div class="badges">
+        <span class="badge">$8/month Smart Fridge</span>
+        <span class="badge">Ninja Creami steps</span>
+      </div>
+    </header>
+
+    <section class="shell">
+      <nav class="tabs" aria-label="Preview tabs">
+        <button class="tab-button active" data-screen="home">Home</button>
+        <button class="tab-button" data-screen="discover">Discover</button>
+        <button class="tab-button" data-screen="create">Create</button>
+        <button class="tab-button" data-screen="fridge">Smart Fridge</button>
+        <button class="tab-button" data-screen="grocery">Grocery</button>
+        <button class="tab-button" data-screen="profile">Profile</button>
+        <button class="tab-button" data-screen="detail">Recipe Detail</button>
+      </nav>
+
+      <article id="phone" class="phone"></article>
+
+      <aside class="notes">
+        <h3 id="notes-title">Home</h3>
+        <p id="notes-copy">Simple daily launch point with one primary recommendation and quick progress.</p>
+        <ul id="notes-list">
+          <li>One hero recipe</li>
+          <li>Continue latest pint</li>
+          <li>Recently viewed recipes</li>
+        </ul>
+        <div id="action-status" class="toast" aria-live="polite">Tap any visible action in the phone preview to test it.</div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const imageA = "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1200&q=80";
+    const imageB = "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=1200&q=80";
+    const imageD = "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1200&q=80";
+
+    const screens = {
+      home: {
+        dark: false,
+        title: "Home",
+        copy: "Simple daily launch point with one primary recommendation, nutrition coaching, and quick recipe lanes.",
+        notes: ["One hero recipe", "AI nutrition coach", "Lowest calories, quick recipes, and community favorites"],
+        html: `
+          <div class="screen">
+            <div class="top"><div><p>Good evening, Isabella</p><h2>Ready for a perfect pint?</h2></div><div class="icon action-icon">!</div></div>
+            <div class="hero"><div class="hero-copy"><span class="pill">Today</span><h2>Oreo Protein Cloud</h2><p style="color:#173229">52g protein, 286 calories, made for a Ninja Creami pint.</p><span class="pill action-pill">Open recipe</span></div><img src="${imageA}" alt="Oreo Protein Cloud"></div>
+            <div class="metrics"><div class="metric"><span>Streak</span><b>12d</b></div><div class="metric"><span>Protein</span><b>150g</b></div><div class="metric"><span>Saved</span><b>4</b></div></div>
+            <div class="card"><h3>AI nutrition coach</h3><p>Push protein earlier today so the evening pint can stay lighter.</p></div>
+            <div class="card"><h3>Continue</h3><p>Pick up your last Ninja Creami recipe where you left off.</p></div>
+            <div class="recipe"><img src="${imageB}" alt="Strawberry Cheesecake Cut"><div class="recipe-copy"><h3>Strawberry Cheesecake Cut</h3><p>Maya Lifts</p><div class="mini-row"><span>238 cal</span><span>38g protein</span><span>Lite Ice Cream</span></div></div></div>
+          </div><nav class="tabbar"><span class="tab active">Home</span><span class="tab">Search</span><span class="tab">Create</span><span class="tab">Fridge</span><span class="tab">List</span><span class="tab">Profile</span></nav>`
+      },
+      discover: {
+        dark: false,
+        title: "Discover",
+        copy: "Search, imported links, and recipe collections without making the screen feel crowded.",
+        notes: ["Natural language search", "Imported links save as recipes", "Source notes for trust"],
+        html: `
+          <div class="screen">
+            <div><h2>Discover</h2><p>Find Ninja Creami recipes by flavor, macro, ingredient, or creator.</p></div>
+            <div class="search">Search - chocolate under 300 calories</div>
+            <div class="card"><h3>Import a recipe link</h3><p>Paste a public recipe link. CreamiAI converts it into a reviewed Ninja Creami recipe when permitted.</p><div class="primary-btn">Import link</div></div>
+            <div class="chips"><span class="chip" style="background:var(--primary);color:white">All</span><span class="chip">High Protein</span><span class="chip">Dessert</span><span class="chip">Vegan</span></div>
+            <div class="recipe"><img src="${imageD}" alt="Vegan Mango Lassi"><div class="recipe-copy"><h3>Vegan Mango Lassi</h3><p>Nora Plant Lab</p><div class="mini-row"><span>314 cal</span><span>24g protein</span><span>Sorbet spin</span></div></div></div>
+            <div class="card"><h3>Imported recipes</h3><p>Saved imports appear here and in Profile with a source note.</p></div>
+          </div><nav class="tabbar"><span class="tab">Home</span><span class="tab active">Search</span><span class="tab">Create</span><span class="tab">Fridge</span><span class="tab">List</span><span class="tab">Profile</span></nav>`
+      },
+      create: {
+        dark: false,
+        title: "Create",
+        copy: "AI recipes use saved Smart Fridge ingredients when available and show missing ingredients separately.",
+        notes: ["Fridge-aware generation", "Ninja Creami freeze/spin steps", "Missing ingredients list"],
+        html: `
+          <div class="screen">
+            <div><h2>Create</h2><p>Ask for any Ninja Creami flavor or macro target.</p></div>
+            <div class="card"><h3>AI recipe generator</h3><div class="badges"><span class="badge">Using Smart Fridge</span><span class="badge">Owned first</span></div><div class="search">Cookies and cream with 50g protein</div><div class="metrics"><div class="metric"><span>Protein</span><b>50g</b></div><div class="metric"><span>Calories</span><b>320</b></div></div><div class="card"><h3>Available</h3><div class="list-row"><span>Milk</span><span>300 ml</span></div><div class="list-row"><span>Protein powder</span><span>1 scoop</span></div></div><div class="primary-btn">Generate recipe</div></div>
+            <div class="card"><h3>Result</h3><p>Step-by-step Ninja Creami recipe with freeze, spin, re-spin, and mix-in guidance.</p></div>
+          </div><nav class="tabbar"><span class="tab">Home</span><span class="tab">Search</span><span class="tab active">Create</span><span class="tab">Fridge</span><span class="tab">List</span><span class="tab">Profile</span></nav>`
+      },
+      fridge: {
+        dark: true,
+        title: "Smart Fridge",
+        copy: "Paid scan feature. The UI now says $8/month before scan access.",
+        notes: ["Premium only", "$8/month", "Review before saving", "Expiration reminders after save"],
+        html: `
+          <div class="screen">
+            <div><h2>Smart Fridge</h2><p>Paid scanner for turning your fridge into Ninja Creami recipes.</p></div>
+            <div class="card"><h3>$8/month Smart Fridge</h3><p>Scan ingredients, labels, and barcodes. Review results before anything is saved.</p></div>
+            <div class="mode-grid"><div class="mode active">Ingredients</div><div class="mode">Nutrition</div><div class="mode">Barcode</div><div class="mode">Recipe link</div></div>
+            <div class="camera"><div><h3>Camera access</h3><p>Camera turns on only when you scan.</p></div></div>
+            <div class="primary-btn">Scan ingredients</div>
+            <div class="card"><h3>Review scan</h3><div class="list-row"><span>Protein powder</span><span>Owned</span></div><div class="list-row"><span>Milk</span><span>Owned</span></div><div class="progress"><span></span></div><p>Saving can schedule expiration reminders.</p></div>
+          </div><nav class="tabbar"><span class="tab">Home</span><span class="tab">Search</span><span class="tab">Create</span><span class="tab active">Fridge</span><span class="tab">List</span><span class="tab">Profile</span></nav>`
+      },
+      grocery: {
+        dark: false,
+        title: "Grocery",
+        copy: "Shows only what you still need after Smart Fridge removes owned ingredients.",
+        notes: ["Aisle sorting", "Owned items hidden", "Checkoff sync"],
+        html: `
+          <div class="screen">
+            <div><h2>Grocery</h2><p>Only buy what is missing for your Ninja Creami plan.</p></div>
+            <div class="card"><h3>This week</h3><p>3 left to buy - 2 already in your fridge.</p></div>
+            <div class="card"><h3>Already owned</h3><div class="list-row"><span>Fairlife skim milk</span><span>2 bottles</span></div><div class="list-row"><span>Vanilla protein powder</span><span>1 tub</span></div></div>
+            <div class="card"><h3>Baking</h3><div class="list-row"><span>Cheesecake pudding mix</span><span>2 boxes</span></div></div>
+            <div class="card"><h3>Snacks</h3><div class="list-row"><span>Oreo Thins</span><span>1 pack</span></div></div>
+          </div><nav class="tabbar"><span class="tab">Home</span><span class="tab">Search</span><span class="tab">Create</span><span class="tab">Fridge</span><span class="tab active">List</span><span class="tab">Profile</span></nav>`
+      },
+      profile: {
+        dark: false,
+        title: "Profile",
+        copy: "Personal library: favorites, offline saves, imports, recipe history, and AI history.",
+        notes: ["Favorites", "Imported recipes", "AI history"],
+        html: `
+          <div class="screen">
+            <div class="top"><div style="display:flex;gap:14px;align-items:center"><div class="icon" style="background:var(--soft)">I</div><div><h2>Isabella</h2><p>Muscle gain - 148 lb</p></div></div><div class="icon action-icon">S</div></div>
+            <div class="metrics"><div class="metric"><span>Calories</span><b>2100</b></div><div class="metric"><span>Carbs</span><b>210g</b></div><div class="metric"><span>Fat</span><b>62g</b></div></div>
+            <div class="card"><h3>CreamiAI Premium</h3><p>$8/month. Unlock Smart Fridge scans, AI recipes, planner, and cloud sync. Checkout runs through Apple or Google; CreamiAI never stores card numbers.</p><div class="primary-btn">Start free trial</div></div>
+            <div class="card"><h3>Favorite recipes</h3><p>Recipes you heart are saved here.</p></div>
+            <div class="card"><h3>Imported recipes</h3><p>Imported links from Discover appear here after review.</p></div>
+            <div class="card"><h3>AI history</h3><p>Generated pints are stored locally first.</p></div>
+          </div><nav class="tabbar"><span class="tab">Home</span><span class="tab">Search</span><span class="tab">Create</span><span class="tab">Fridge</span><span class="tab">List</span><span class="tab active">Profile</span></nav>`
+      },
+      detail: {
+        dark: true,
+        title: "Recipe Detail",
+        copy: "Every recipe is framed as a Ninja Creami recipe with clear step-by-step instructions.",
+        notes: ["Freeze instructions", "Spin cycle", "Re-spin/mix-in guidance"],
+        html: `
+          <div class="screen">
+            <div class="top"><div class="icon action-icon">Back</div><div class="actions"><div class="icon action-icon">Fav</div><div class="icon action-icon">Save</div></div></div>
+            <img style="height:280px;width:100%;object-fit:cover;border-radius:30px" src="${imageA}" alt="Recipe detail">
+            <div><h2>Oreo Protein Cloud</h2><p>CreamiAI Kitchen - Ninja Creami pint</p></div>
+            <div class="metrics"><div class="metric"><span>Calories</span><b>286</b></div><div class="metric"><span>Protein</span><b>52g</b></div><div class="metric"><span>Freeze</span><b>24h</b></div></div>
+            <div class="card"><h3>Spin plan</h3><p>Lite Ice Cream, scrape down sides, re-spin with 2 tbsp milk.</p></div>
+            <div class="card"><h3>Ninja Creami steps</h3><div class="list-row"><span>1. Blend base smooth</span></div><div class="list-row"><span>2. Freeze level for 24 hours</span></div><div class="list-row"><span>3. Spin, re-spin, then Mix-In</span></div></div>
+          </div>`
+      }
+    };
+
+    const phone = document.getElementById("phone");
+    const notesTitle = document.getElementById("notes-title");
+    const notesCopy = document.getElementById("notes-copy");
+    const notesList = document.getElementById("notes-list");
+    const actionStatus = document.getElementById("action-status");
+
+    function render(name) {
+      const screen = screens[name];
+      phone.className = `phone${screen.dark ? " dark" : ""}`;
+      phone.innerHTML = screen.html;
+      notesTitle.textContent = screen.title;
+      notesCopy.textContent = screen.copy;
+      notesList.innerHTML = screen.notes.map((item) => `<li>${item}</li>`).join("");
+      document.querySelectorAll(".tab-button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.screen === name);
+      });
+      wireScreenActions();
+      setStatus(`${screen.title} tab loaded.`);
+    }
+
+    function setStatus(message) {
+      actionStatus.textContent = message;
+    }
+
+    function wireScreenActions() {
+      phone.querySelectorAll(".primary-btn, .action-pill, .action-icon, .tab, .mode").forEach((control) => {
+        control.setAttribute("role", "button");
+        control.setAttribute("tabindex", "0");
+      });
+    }
+
+    function activateControl(label) {
+      const normalized = label.trim().toLowerCase();
+      const tabTargets = { home: "home", search: "discover", create: "create", fridge: "fridge", list: "grocery", profile: "profile" };
+      if (tabTargets[normalized]) {
+        render(tabTargets[normalized]);
+        return;
+      }
+      if (normalized.includes("open recipe")) {
+        render("detail");
+        return;
+      }
+      if (normalized === "back") {
+        render("home");
+        return;
+      }
+      if (normalized === "fav") {
+        setStatus("Recipe added to favorites.");
+        return;
+      }
+      if (normalized === "save") {
+        setStatus("Recipe saved offline.");
+        return;
+      }
+      if (["ingredients", "nutrition", "barcode", "recipe link"].includes(normalized)) {
+        setStatus(`${label.trim()} scanner mode selected.`);
+        return;
+      }
+      if (normalized === "!") {
+        setStatus("Notifications opened.");
+        return;
+      }
+      if (normalized === "s") {
+        setStatus("Settings opened.");
+        return;
+      }
+
+      const messages = {
+        "import link": "Import link flow opened. Production uses the secure recipe import proxy.",
+        "generate recipe": "AI generation requested. Production uses saved Smart Fridge ingredients first.",
+        "scan ingredients": "Smart Fridge scanner opened. Premium access is $8/month.",
+        "start free trial": "Premium checkout opened through Apple or Google; CreamiAI never stores card numbers."
+      };
+      setStatus(messages[normalized] ?? `${label.trim()} action handled.`);
+    }
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => render(button.dataset.screen));
+    });
+
+    phone.addEventListener("click", (event) => {
+      const control = event.target.closest(".primary-btn, .action-pill, .action-icon, .tab, .mode");
+      if (control) {
+        activateControl(control.textContent);
+      }
+    });
+
+    phone.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+      const control = event.target.closest(".primary-btn, .action-pill, .action-icon, .tab, .mode");
+      if (control) {
+        event.preventDefault();
+        activateControl(control.textContent);
+      }
+    });
+
+    render("home");
+  </script>
+</body>
+</html>

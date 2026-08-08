@@ -1,0 +1,101 @@
+{
+  "policy": {
+    "fullRecipeImportAllowedFor": ["original", "partner", "licensed", "user_submitted"],
+    "blockedUntilReviewed": ["permission_required"],
+    "linkOnlyDoesNotCopy": ["ingredients", "instructions", "nutrition", "images"],
+    "requiredFields": ["sourceUrl", "rightsStatus", "attribution", "reviewedAt"]
+  },
+  "sources": [
+    {
+      "id": "ninja-test-kitchen-creami",
+      "name": "Ninja Test Kitchen CREAMi Creations",
+      "url": "https://ninjatestkitchen.com/collection/ninja-creami-creations/",
+      "observedCollectionPages": 29,
+      "rightsStatus": "permission_required",
+      "allowedUse": "link_only",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22",
+      "notes": "Official Creami-specific source. Seek written partner or licensing permission before importing full recipes or images."
+    },
+    {
+      "id": "tiktok-creami-feed",
+      "name": "TikTok Ninja Creami recipe feed",
+      "url": "https://www.tiktok.com/channel/ninja-creami-recipes",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open the original platform page; do not copy captions, videos, images, or recipe text automatically.",
+      "attribution": "TikTok creators",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "facebook-skinnytaste-vanilla",
+      "name": "High-protein vanilla Creami",
+      "url": "https://www.facebook.com/GinasSkinnytaste/posts/1232278904930396/",
+      "rightsStatus": "permission_required",
+      "allowedUse": "Link and attribution only until Skinnytaste grants reuse permission.",
+      "attribution": "Skinnytaste",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "facebook-froyo",
+      "name": "Three-ingredient frozen yogurt",
+      "url": "https://www.facebook.com/Lifestyleofafoodieblog/videos/1761310467842932/",
+      "rightsStatus": "permission_required",
+      "allowedUse": "Link and attribution only until the creator grants reuse permission.",
+      "attribution": "Lifestyle of a Foodie",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "youtube-creami-search",
+      "name": "YouTube high-protein Creami discovery",
+      "url": "https://www.youtube.com/results?search_query=ninja+creami+recipe+high+protein",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open YouTube search; use the official API and creator permission before retaining content.",
+      "attribution": "YouTube creators",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "instagram-creami-tag",
+      "name": "Instagram Ninja Creami recipe discovery",
+      "url": "https://www.instagram.com/explore/tags/ninjacreamirecipe/",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open the original Instagram page; no automated caption, image, or video copying.",
+      "attribution": "Instagram creators",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "x-creami-search",
+      "name": "X Ninja Creami recipe discovery",
+      "url": "https://x.com/search?q=%22Ninja%20Creami%22%20recipe&src=typed_query",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open the original X page; no post copying without creator permission.",
+      "attribution": "X creators",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "reddit-creami-search",
+      "name": "Reddit Ninja Creami recipe discovery",
+      "url": "https://www.reddit.com/search/?q=ninja%20creami%20recipe",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open the original Reddit post; require author permission before catalog reuse.",
+      "attribution": "Reddit contributors",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    },
+    {
+      "id": "pinterest-creami-search",
+      "name": "Pinterest Ninja Creami recipe discovery",
+      "url": "https://www.pinterest.com/search/pins/?q=ninja%20creami%20recipes",
+      "rightsStatus": "link_only",
+      "allowedUse": "Open the originating pin and website; do not copy pin media or recipe text.",
+      "attribution": "Pinterest creators",
+      "activeForImport": false,
+      "reviewedAt": "2026-07-22"
+    }
+  ]
+}

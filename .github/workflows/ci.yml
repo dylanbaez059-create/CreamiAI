@@ -1,0 +1,66 @@
+name: CreamiAI CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Validate app config
+        run: npm run validate
+
+      - name: Audit security
+        run: npm run audit:security
+
+      - name: Audit feature coverage
+        run: npm run audit:features
+
+      - name: Audit visible interactions
+        run: npm run audit:interactions
+
+      - name: Audit preview actions
+        run: npm run audit:preview-actions
+
+      - name: Audit mobile build readiness
+        run: npm run audit:mobile-build
+
+      - name: Audit store assets
+        run: npm run audit:store-assets
+
+      - name: Audit hosted preview routing
+        run: npm run audit:hosting
+
+      - name: Audit Ninja Creami recipe instructions
+        run: npm run audit:recipes
+
+      - name: Validate QA manifest
+        run: npm run audit:qa
+
+      - name: Report production release blockers
+        run: npm run audit:release-blockers
+        continue-on-error: true
+
+      - name: Test
+        run: npm test

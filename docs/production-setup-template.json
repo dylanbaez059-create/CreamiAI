@@ -1,0 +1,82 @@
+{
+  "creamiaiProductionSetup": {
+    "expo": {
+      "easProjectId": "08510e67-6adf-450b-9dda-b9f5b904fdac",
+      "updatesUrl": "https://u.expo.dev/08510e67-6adf-450b-9dda-b9f5b904fdac",
+      "owner": "dylanvibes1",
+      "androidPackage": "app.creamiai.mobile",
+      "iosBundleIdentifier": "app.creamiai.mobile"
+    },
+    "supabase": {
+      "projectUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co",
+      "anonKey": "sb_publishable_6kbLxMMkmeUOKt6fhTIyBQ_0mSCut2j",
+      "databaseMigrationApplied": true,
+      "authProvidersEnabled": {
+        "email": true,
+        "google": false,
+        "apple": false
+      },
+      "edgeFunctionsDeployed": {
+        "ai-recipe": true,
+        "import-recipe-link": true,
+        "smart-scanner": true,
+        "revenuecat-webhook": true,
+        "delete-account": true,
+        "moderation-admin": true,
+        "premium-admin": true
+      },
+      "serverSecretsSet": {
+        "OPENAI_API_KEY": true,
+        "NVIDIA_API_KEY": false,
+        "SUPABASE_SERVICE_ROLE_KEY": true,
+        "REVENUECAT_WEBHOOK_AUTHORIZATION": true,
+        "REVENUECAT_WEBHOOK_SIGNING_SECRET": true,
+        "MODERATION_ADMIN_TOKEN": true,
+        "PREMIUM_ADMIN_TOKEN": true,
+        "APP_ALLOWED_ORIGIN": true
+      }
+    },
+    "proxies": {
+      "aiProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/ai-recipe",
+      "recipeImportProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/import-recipe-link",
+      "smartScannerProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/smart-scanner",
+      "ocrProviderConfigured": false,
+      "barcodeProviderConfigured": true
+    },
+    "revenueCat": {
+      "testStoreAppId": "appe295033641",
+      "testStorePublicSdkKeyConfiguredLocally": true,
+      "applePublicSdkKey": "REPLACE_WITH_REVENUECAT_APPLE_PUBLIC_KEY",
+      "googlePublicSdkKey": "REPLACE_WITH_REVENUECAT_GOOGLE_PUBLIC_KEY",
+      "entitlementId": "premium",
+      "monthlyProductId": "creamiai_premium_monthly",
+      "yearlyProductId": "creamiai_premium_yearly",
+      "monthlyPriceUsd": 8,
+      "yearlyPriceUsd": 80,
+      "sandboxPurchasesTested": false,
+      "restorePurchasesTested": false,
+      "webhookEventsVerified": true
+    },
+    "storeAccounts": {
+      "appleDeveloperAccountConnected": false,
+      "appStoreConnectAppCreated": false,
+      "googlePlayConsoleAccountConnected": false,
+      "googlePlayAppCreated": false,
+      "privacyPolicyUrl": "https://creamiai-preview.vercel.app/docs/privacy.html",
+      "termsUrl": "https://creamiai-preview.vercel.app/docs/terms.html",
+      "supportUrlOrEmail": "https://creamiai-preview.vercel.app/docs/support.html",
+      "screenshotsCaptured": false,
+      "reviewerNotesCompleted": true,
+      "dataSafetyCompleted": true
+    },
+    "deviceQa": {
+      "androidPhoneTested": false,
+      "iphoneTested": false,
+      "cameraTested": false,
+      "offlineModeTested": false,
+      "accountDeletionTested": false,
+      "smallScreenLayoutTested": true,
+      "darkModeTested": true
+    }
+  }
+}

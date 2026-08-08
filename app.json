@@ -1,0 +1,90 @@
+{
+  "expo": {
+    "name": "CreamiAI",
+    "slug": "creami-ai",
+    "scheme": "creamiai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8FAF6"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.creamiai.mobile",
+      "buildNumber": "1",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "CreamiAI scans ingredients, nutrition labels, and barcodes to build recipes from what you own.",
+        "NSUserTrackingUsageDescription": "CreamiAI does not track you across apps. This permission is reserved only if future attribution tools require it.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.creamiai.mobile",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "POST_NOTIFICATIONS"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "creamiai"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F8FAF6"
+      }
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-notifications",
+      "expo-splash-screen",
+      "expo-font",
+      "expo-updates"
+    ],
+    "extra": {
+      "appEnv": "development",
+      "ollamaBaseUrl": "http://localhost:11434",
+      "ollamaModel": "llama3.1",
+      "aiProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/ai-recipe",
+      "recipeImportProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/import-recipe-link",
+      "smartScannerProxyUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co/functions/v1/smart-scanner",
+      "supabaseUrl": "https://yvtavkzdeumwrgpnzvmy.supabase.co",
+      "supabaseAnonKey": "sb_publishable_6kbLxMMkmeUOKt6fhTIyBQ_0mSCut2j",
+      "revenueCatAppleKey": "",
+      "revenueCatGoogleKey": "",
+      "supportContact": "https://creamiai-preview.vercel.app/docs/support.html",
+      "privacyPolicyUrl": "https://creamiai-preview.vercel.app/docs/privacy.html",
+      "termsUrl": "https://creamiai-preview.vercel.app/docs/terms.html",
+      "ownerPreview": "false",
+      "eas": {
+        "projectId": "08510e67-6adf-450b-9dda-b9f5b904fdac"
+      }
+    },
+    "owner": "dylanvibes1",
+    "updates": {
+      "url": "https://u.expo.dev/08510e67-6adf-450b-9dda-b9f5b904fdac"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "creamiai-desktop-runtime",
+  "version": "1.0.0",
+  "description": "CreamiAI Ninja Creami recipe workbench for Windows",
+  "author": "CreamiAI",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.cjs"
+}
