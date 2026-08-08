@@ -5,6 +5,9 @@
   "author": "CreamiAI",
   "private": true,
   "main": "expo/AppEntry.js",
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "scripts": {
     "start": "expo start",
     "start:phone": "expo start --lan",
